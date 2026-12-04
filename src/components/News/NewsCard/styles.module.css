@@ -1,0 +1,766 @@
+/* ------------------------------------------------------------------ */
+/* Base card shell (100% centralized --ifm-* & --site-* design tokens) */
+/* ------------------------------------------------------------------ */
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  color: var(--ifm-font-color-base);
+  transition: transform var(--site-duration-base) var(--site-ease),
+    background-color var(--site-duration-base) var(--site-ease),
+    border-color var(--site-duration-base) var(--site-ease);
+}
+
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+.cardLink::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.card:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Two-tier pill & metadata system (developers.cardano.org style)      */
+/* ------------------------------------------------------------------ */
+
+.eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.65rem;
+  margin-bottom: var(--site-space-xs);
+  font-size: 0.78rem;
+  line-height: 1.3;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.catPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.62rem;
+  border-radius: var(--site-radius-pill);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+  background: var(--ifm-color-primary);
+  color: var(--ifm-color-white);
+}
+
+:global(html[data-theme="dark"]) .catPill {
+  background: var(--ifm-color-primary-lighter);
+  color: var(--site-tier-ink);
+}
+
+/* Subtle dark-surface category pill on navy lead & cinema cards */
+.cardLead .catPill,
+.cardCinema .catPill {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ifm-color-white);
+}
+
+:global(html[data-theme="dark"]) .cardLead .catPill,
+:global(html[data-theme="dark"]) .cardCinema .catPill {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--ifm-color-white);
+}
+
+.date {
+  color: var(--ifm-color-emphasis-600);
+  font-weight: 400;
+}
+
+.inlineVideoTag {
+  padding: 0.2rem 0.58rem;
+  border-radius: var(--site-radius-pill);
+  background: var(--ifm-color-emphasis-200);
+  color: var(--ifm-color-emphasis-800);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* ------------------------------------------------------------------ */
+/* 16:9 Media frame with clean hairline                                */
+/* ------------------------------------------------------------------ */
+
+.media {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ifm-color-primary-darkest) 65%, var(--ifm-color-black));
+}
+
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 0 1px
+    color-mix(in srgb, var(--ifm-color-emphasis-900) 6%, transparent);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.cardLead .media::after,
+.cardCinema .media::after {
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.mediaImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--site-duration-slow) var(--site-ease);
+}
+
+.card:has(.cardLink:hover) .mediaImg {
+  transform: scale(1.03);
+}
+
+.videoBadge {
+  position: absolute;
+  top: var(--site-space-xs);
+  right: var(--site-space-xs);
+  z-index: 2;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  padding: 0.26rem 0.62rem;
+  border-radius: var(--site-radius-pill);
+  background: rgba(0, 6, 41, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: var(--ifm-color-white);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.videoIcon {
+  flex-shrink: 0;
+  color: var(--site-tier-gold);
+}
+
+/* ------------------------------------------------------------------ */
+/* Body, Title, Footer & Chevron CTA                                   */
+/* ------------------------------------------------------------------ */
+
+.body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: var(--site-space-md);
+}
+
+.title {
+  margin: 0 0 var(--site-space-2xs);
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--ifm-heading-color);
+  transition: color var(--site-duration-fast) var(--site-ease);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.card:has(.cardLink:hover) .title {
+  color: var(--ifm-color-primary);
+}
+
+.description {
+  margin: 0 0 var(--site-space-sm);
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--ifm-color-emphasis-700);
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.footer {
+  margin-top: auto;
+  min-width: 0;
+  padding-top: var(--site-space-xs);
+  border-top: 1px solid
+    color-mix(in srgb, var(--ifm-color-emphasis-900) 8%, transparent);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--site-space-xs);
+  font-size: 0.8125rem;
+}
+
+.authorInfo {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.authorAvatar {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.authorName {
+  color: var(--ifm-color-emphasis-700);
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-weight: 500;
+  color: var(--ifm-color-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color var(--site-duration-fast) var(--site-ease);
+}
+
+.ctaChevron {
+  flex-shrink: 0;
+  transition: transform var(--site-duration-fast) var(--site-ease);
+}
+
+.card:has(.cardLink:hover) .ctaChevron {
+  transform: translateX(var(--site-nudge));
+}
+
+.sourceLink {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-block-size: 28px;
+  max-width: 62%;
+  padding: 0.22rem 0.65rem;
+  border-radius: var(--site-radius-pill);
+  border: 1px solid
+    color-mix(in srgb, var(--ifm-color-primary) 24%, transparent);
+  background: var(--ifm-background-surface-color);
+  color: var(--ifm-color-primary);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background-color var(--site-duration-fast) var(--site-ease),
+    border-color var(--site-duration-fast) var(--site-ease),
+    color var(--site-duration-fast) var(--site-ease);
+}
+
+.sourceText {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.externalIcon {
+  flex-shrink: 0;
+  transition: transform var(--site-duration-fast) var(--site-ease);
+}
+
+.sourceLink:hover {
+  background: var(--ifm-color-primary);
+  border-color: var(--ifm-color-primary);
+  color: var(--ifm-color-white);
+  text-decoration: none;
+}
+
+.sourceLink:hover .externalIcon {
+  transform: translate(1.5px, -1.5px);
+}
+
+.sourceLink:focus-visible {
+  outline: 2px solid var(--ifm-color-primary);
+  outline-offset: 2px;
+}
+
+:global(html[data-theme="dark"]) .sourceLink {
+  color: var(--ifm-color-primary-lightest);
+  border-color: rgba(var(--ifm-color-primary-rgb), 0.45);
+}
+
+:global(html[data-theme="dark"]) .sourceLink:hover {
+  background: var(--ifm-color-primary-lighter);
+  border-color: var(--ifm-color-primary-lighter);
+  color: var(--site-tier-ink);
+}
+
+.srOnly:where(:not(:focus-within, :active)) {
+  position: absolute;
+  clip-path: inset(50%);
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Grid & Spotlight variants (flat tonal raised cards, zero shadow)    */
+/* ------------------------------------------------------------------ */
+
+.cardGrid,
+.cardSpotlight {
+  background: var(--site-tint-weak);
+  border: 1px solid transparent;
+  border-radius: var(--site-radius-lg);
+  overflow: hidden;
+}
+
+.cardGrid,
+.cardSpotlight,
+.cardCinema {
+  container-type: inline-size;
+}
+
+.cardGrid:hover,
+.cardSpotlight:hover {
+  background: var(--site-tint-strong);
+  transform: translateY(var(--site-lift-xs));
+}
+
+/* ------------------------------------------------------------------ */
+/* Variant: Lead (Deep Navy #000629 Architectural Bento Feature Card)  */
+/* ------------------------------------------------------------------ */
+
+.cardLead {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  background: color-mix(in srgb, var(--ifm-color-primary-darkest) 65%, var(--ifm-color-black));
+  color: var(--ifm-color-white);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--site-radius-lg);
+  overflow: hidden;
+}
+
+.cardLead:has(.cardLink:focus-visible),
+.cardCinema:has(.cardLink:focus-visible) {
+  outline-color: var(--site-tier-gold);
+}
+
+.cardLead:hover {
+  color: var(--ifm-color-white);
+  transform: translateY(var(--site-lift-xs));
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.cardLead .media {
+  aspect-ratio: 16 / 9;
+  min-height: 0;
+  height: 100%;
+}
+
+.cardLead .mediaImg {
+  object-fit: cover;
+  object-position: left center;
+}
+
+.cardLead .body {
+  padding: clamp(1.25rem, 2.2vw, 1.75rem) clamp(1.4rem, 2.6vw, 2.1rem);
+  justify-content: center;
+}
+
+.leadKicker {
+  align-self: flex-start;
+  margin-bottom: var(--site-space-sm);
+  padding: 0.28rem 0.78rem;
+  border-radius: var(--site-radius-pill);
+  background: var(--site-tier-gold);
+  color: var(--site-tier-ink);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cardLead .date {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cardLead .title {
+  font-size: clamp(1.45rem, 2.25vw, 1.95rem);
+  font-weight: var(--ifm-font-weight-light);
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  margin-bottom: var(--site-space-xs);
+  color: var(--ifm-color-white);
+  -webkit-line-clamp: 4;
+}
+
+.cardLead:has(.cardLink:hover) .title {
+  color: var(--ifm-color-white);
+}
+
+.cardLead .description {
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.82);
+  -webkit-line-clamp: 6;
+  margin-bottom: var(--site-space-sm);
+}
+
+.cardLead .footer {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.cardLead .authorAvatar {
+  width: 26px;
+  height: 26px;
+  background: var(--ifm-color-primary-darkest);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.cardLead .authorName {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.cardLead .cta {
+  color: var(--site-tier-gold);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.cardLead:hover .cta {
+  color: color-mix(in srgb, var(--site-tier-gold) 85%, var(--ifm-color-white));
+}
+
+/* ------------------------------------------------------------------ */
+/* Variant: Spotlight (2-up secondary front-page cards)                */
+/* ------------------------------------------------------------------ */
+
+.cardSpotlight .media {
+  aspect-ratio: 16 / 9;
+}
+
+.cardSpotlight .body {
+  padding: var(--site-space-md);
+}
+
+.cardSpotlight .title {
+  font-size: 1.22rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Variant: Row (chronological wire view)                              */
+/* ------------------------------------------------------------------ */
+
+.cardRow {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) 156px;
+  align-items: center;
+  gap: var(--site-space-md);
+  padding: var(--site-space-md) var(--site-space-sm);
+  border-bottom: 1px solid var(--ifm-color-emphasis-200);
+  border-radius: var(--site-radius-md);
+}
+
+.cardRow:hover {
+  background: var(--site-tint-weak);
+}
+
+.rowDateCol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.rowDate {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ifm-color-emphasis-900);
+}
+
+.rowAuthor {
+  font-size: 0.78rem;
+  color: var(--ifm-color-emphasis-600);
+}
+
+.rowMainCol {
+  min-width: 0;
+}
+
+.rowMainCol .eyebrow {
+  margin-bottom: 0.35rem;
+}
+
+.rowTitle {
+  margin: 0 0 0.25rem;
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.32;
+  color: var(--ifm-heading-color);
+  transition: color var(--site-duration-fast) var(--site-ease);
+}
+
+.cardRow:has(.cardLink:hover) .rowTitle {
+  color: var(--ifm-color-primary);
+}
+
+.rowDesc {
+  margin: 0;
+  font-size: 0.91rem;
+  line-height: 1.55;
+  color: var(--ifm-color-emphasis-700);
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.rowFooter {
+  margin-top: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: var(--site-space-xs);
+}
+
+.cardRow .sourceLink {
+  max-width: 100%;
+}
+
+.rowSource {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--ifm-color-primary);
+}
+
+.rowThumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--site-radius-sm);
+  overflow: hidden;
+  background: color-mix(in srgb, var(--ifm-color-primary-darkest) 65%, var(--ifm-color-black));
+  border: 1px solid var(--ifm-color-emphasis-200);
+}
+
+.miniPlay {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 2;
+  pointer-events: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(0, 6, 41, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--site-tier-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Variant: Cinema (Deep Navy #000629 cards on cream/slate canvas)     */
+/* ------------------------------------------------------------------ */
+
+.cardCinema {
+  background: color-mix(in srgb, var(--ifm-color-primary-darkest) 65%, var(--ifm-color-black));
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--site-radius-lg);
+  overflow: hidden;
+  color: var(--ifm-color-white);
+}
+
+.cardCinema:hover {
+  color: var(--ifm-color-white);
+  transform: translateY(var(--site-lift-xs));
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+.cardCinema .media {
+  aspect-ratio: 16 / 9;
+}
+
+.cardCinema .date {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cardCinema .title {
+  font-weight: 400;
+  color: var(--ifm-color-white);
+}
+
+.cardCinema:has(.cardLink:hover) .title {
+  color: var(--ifm-color-white);
+}
+
+.cardCinema .description {
+  color: rgba(255, 255, 255, 0.82);
+  -webkit-line-clamp: 3;
+}
+
+.cardCinema .footer {
+  border-top-color: rgba(255, 255, 255, 0.12);
+}
+
+.cardCinema .authorAvatar {
+  background: var(--ifm-color-primary-darkest);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.cardCinema .authorName {
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.cardCinema .cta {
+  color: var(--site-tier-gold);
+}
+
+.cardCinema:hover .cta {
+  color: color-mix(in srgb, var(--site-tier-gold) 85%, var(--ifm-color-white));
+}
+
+.cardLead .sourceLink,
+.cardCinema .sourceLink,
+:global(html[data-theme="dark"]) .cardLead .sourceLink,
+:global(html[data-theme="dark"]) .cardCinema .sourceLink {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--site-tier-gold);
+}
+
+.cardLead .sourceLink:hover,
+.cardCinema .sourceLink:hover,
+:global(html[data-theme="dark"]) .cardLead .sourceLink:hover,
+:global(html[data-theme="dark"]) .cardCinema .sourceLink:hover {
+  background: var(--site-tier-gold);
+  border-color: var(--site-tier-gold);
+  color: var(--site-tier-ink);
+}
+
+.cardLead .sourceLink:focus-visible,
+.cardCinema .sourceLink:focus-visible {
+  outline-color: var(--site-tier-gold);
+}
+
+.playOverlay {
+  position: absolute;
+  right: var(--site-space-xs);
+  bottom: var(--site-space-xs);
+  z-index: 2;
+  pointer-events: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(0, 6, 41, 0.84);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  color: var(--ifm-color-white);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--site-duration-base) var(--site-ease),
+    background-color var(--site-duration-base) var(--site-ease),
+    border-color var(--site-duration-base) var(--site-ease),
+    color var(--site-duration-base) var(--site-ease);
+}
+
+.cardCinema:has(.cardLink:hover) .playOverlay {
+  transform: scale(1.06);
+  background: var(--site-tier-gold);
+  border-color: var(--site-tier-gold);
+  color: var(--site-tier-ink);
+}
+
+@media (pointer: coarse) {
+  .sourceLink {
+    min-block-size: 34px;
+    padding: 0.3rem 0.75rem;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive adjustments                                              */
+/* ------------------------------------------------------------------ */
+
+@media (max-width: 996px) {
+  .cardLead {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cardLead .media {
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .cardRow {
+    grid-template-columns: 1fr 112px;
+    gap: var(--site-space-xs);
+    padding: var(--site-space-sm) var(--site-space-2xs);
+  }
+
+  .rowDateCol {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--site-space-xs);
+  }
+}
+
+@media (max-width: 480px) {
+  .cardRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowThumb {
+    display: none;
+  }
+}

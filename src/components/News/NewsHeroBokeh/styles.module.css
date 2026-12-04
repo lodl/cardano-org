@@ -1,0 +1,259 @@
+.bokehLayer {
+  --bokeh-drift: 1;
+  position: absolute;
+  inset: 0;
+  width: min(100%, 1680px);
+  margin-inline: auto;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orbOne,
+.orbTwo,
+.orbThree,
+.orbFour,
+.orbFive,
+.orbSix {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+/* Cardano Blue (#0033AD) + Deep Blue (#06187D) focal orb */
+.orbOne {
+  width: clamp(240px, 24vw, 400px);
+  height: clamp(240px, 24vw, 400px);
+  top: -110px;
+  right: 12%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in srgb, var(--ifm-color-primary) 58%, transparent) 0%,
+    color-mix(in srgb, var(--ifm-color-primary-darker) 30%, transparent) 58%,
+    transparent 100%
+  );
+  animation: bokehDriftA 24s ease-in-out -4s infinite;
+}
+
+/* Deep Blue (#06187D) + Cardano Blue (#0033AD) overlap */
+.orbTwo {
+  width: clamp(210px, 20vw, 330px);
+  height: clamp(210px, 20vw, 330px);
+  top: -75px;
+  right: 26%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    color-mix(in srgb, var(--ifm-color-primary-darker) 62%, transparent) 0%,
+    color-mix(in srgb, var(--ifm-color-primary) 24%, transparent) 62%,
+    transparent 100%
+  );
+  animation: bokehDriftB 20s ease-in-out -9s infinite;
+}
+
+/* Lavender (#968CC3) + Cardano Blue (#0033AD) soft glow */
+.orbThree {
+  width: clamp(180px, 16vw, 270px);
+  height: clamp(180px, 16vw, 270px);
+  top: 24%;
+  right: 36%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in srgb, var(--ifm-color-primary-lightest) 34%, transparent) 0%,
+    color-mix(in srgb, var(--ifm-color-primary) 20%, transparent) 65%,
+    transparent 100%
+  );
+  animation: bokehDriftC 18s ease-in-out -6s infinite;
+}
+
+/* Subtle Teal (#2FB7A8) + Deep Blue (#06187D) accent orb */
+.orbFour {
+  width: clamp(200px, 18vw, 300px);
+  height: clamp(200px, 18vw, 300px);
+  bottom: -95px;
+  right: 18%;
+  background: radial-gradient(
+    circle at 45% 35%,
+    color-mix(in srgb, var(--site-activity) 22%, transparent) 0%,
+    color-mix(in srgb, var(--ifm-color-primary-darker) 24%, transparent) 66%,
+    transparent 100%
+  );
+  animation: bokehDriftB 26s ease-in-out -14s infinite reverse;
+}
+
+/* Cardano Blue (#0033AD) + Deep Blue (#06187D) lower-right anchor */
+.orbFive {
+  width: clamp(220px, 21vw, 350px);
+  height: clamp(220px, 21vw, 350px);
+  bottom: -120px;
+  right: -50px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    color-mix(in srgb, var(--ifm-color-primary) 44%, transparent) 0%,
+    color-mix(in srgb, var(--ifm-color-primary-darker) 18%, transparent) 68%,
+    transparent 100%
+  );
+  animation: bokehDriftA 28s ease-in-out -11s infinite reverse;
+}
+
+/* Soft Lavender (#968CC3) mist on the left for balanced depth */
+.orbSix {
+  width: clamp(160px, 15vw, 250px);
+  height: clamp(160px, 15vw, 250px);
+  top: 12%;
+  left: 16%;
+  background: radial-gradient(
+    circle at 40% 40%,
+    color-mix(in srgb, var(--ifm-color-primary-lightest) 14%, transparent) 0%,
+    transparent 72%
+  );
+  animation: bokehDriftC 22s ease-in-out -15s infinite;
+}
+
+@keyframes bokehDriftA {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.94;
+  }
+  33% {
+    transform: translate3d(calc(-24px * var(--bokeh-drift)), calc(18px * var(--bokeh-drift)), 0)
+      scale(1.05);
+    opacity: 1;
+  }
+  66% {
+    transform: translate3d(calc(16px * var(--bokeh-drift)), calc(-14px * var(--bokeh-drift)), 0)
+      scale(0.96);
+    opacity: 0.85;
+  }
+}
+
+@keyframes bokehDriftB {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.9;
+  }
+  35% {
+    transform: translate3d(calc(26px * var(--bokeh-drift)), calc(20px * var(--bokeh-drift)), 0)
+      scale(0.95);
+    opacity: 0.82;
+  }
+  70% {
+    transform: translate3d(calc(-18px * var(--bokeh-drift)), calc(-16px * var(--bokeh-drift)), 0)
+      scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes bokehDriftC {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(calc(-28px * var(--bokeh-drift)), calc(-20px * var(--bokeh-drift)), 0)
+      scale(1.06);
+    opacity: 1;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+  .bokehLayer {
+    --bokeh-drift: 0.7;
+  }
+
+  .orbOne {
+    width: 250px;
+    height: 250px;
+    top: -80px;
+    right: 4%;
+  }
+
+  .orbTwo {
+    width: 210px;
+    height: 210px;
+    top: -55px;
+    right: 22%;
+  }
+
+  .orbThree {
+    width: 180px;
+    height: 180px;
+    top: 26%;
+    right: 32%;
+  }
+
+  .orbFour {
+    width: 200px;
+    height: 200px;
+    bottom: -70px;
+    right: 12%;
+  }
+
+  .orbFive {
+    width: 220px;
+    height: 220px;
+    bottom: -85px;
+    right: -40px;
+  }
+
+  .orbSix {
+    width: 160px;
+    height: 160px;
+    top: 10%;
+    left: 6%;
+  }
+}
+
+/* Mobile: fewer, smaller orbs for clean contrast and lower GPU fill-rate */
+@media (max-width: 480px) {
+  .bokehLayer {
+    --bokeh-drift: 0.45;
+  }
+
+  .orbOne {
+    width: 200px;
+    height: 200px;
+    top: -65px;
+    right: -20px;
+  }
+
+  .orbTwo,
+  .orbSix {
+    display: none;
+  }
+
+  .orbThree {
+    width: 150px;
+    height: 150px;
+    top: 22%;
+    right: 18%;
+  }
+
+  .orbFour {
+    width: 165px;
+    height: 165px;
+    bottom: -60px;
+    right: 8%;
+  }
+
+  .orbFive {
+    width: 180px;
+    height: 180px;
+    bottom: -75px;
+    right: -35px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbOne,
+  .orbTwo,
+  .orbThree,
+  .orbFour,
+  .orbFive,
+  .orbSix {
+    animation: none;
+    will-change: auto;
+  }
+}
